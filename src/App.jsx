@@ -9,6 +9,9 @@ function App() {
   const [eprecio, setEPrecio] = useState(0)
   const [ecategoria, setECategoria] = useState('')
   const [Lista, setLista] = useState([])
+  const [filtroPendientes, setFiltroPendientes] = useState('Todas')
+  const [filtroComprados, setFiltroComprados] = useState('Todas')
+  const [precioTotal, setPrecioTotal] = useState(0)
 
   let nombre = document.getElementsByName('nombre')[0];
   let precio = document.getElementsByName('precio')[0];
@@ -52,12 +55,6 @@ function App() {
     }
   }
 
-  const Borrar = (id) => {
-    const li = document.getElementById(id);
-    li.remove();
-  };
-
-
   return (
     <>
       <section id='form'>
@@ -80,11 +77,22 @@ function App() {
         </form>
       </section>
 
-      <h2>Productos Pendientes</h2>
+      <div id='titulos'>
+        <h2>Productos Pendientes</h2>
+        <select name="filtro" id='filtroPendientes' onChange={e => setFiltroPendientes(e.target.value)}>
+          <option value="Todas">Todas</option>
+          <option value="Verduras">Verduras</option>
+          <option value="Lácteos">Lácteos</option>
+          <option value="Carnes">Carnes</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Otros">Otros</option>
+        </select>
+      </div>
       <ul className='lista'>
-        {Lista.filter(producto => producto.comprado === false).map((producto) => {
+        {Lista.filter(producto =>
+          filtroPendientes === 'Todas' || producto.categoria === filtroPendientes
+        ).filter(producto => producto.comprado === false).map((producto) => {   
           return (
-
             <Item
               key={producto.id}
               producto={producto}
@@ -102,9 +110,21 @@ function App() {
         })}
       </ul>
 
-      <h2>Productos Comprados</h2>
+      <div id='titulos'>
+        <h2>Productos Comprados</h2>
+        <select name="filtro" id='filtroComprados' onChange={e => setFiltroComprados(e.target.value)}>
+          <option value="Todas">Todas</option>
+          <option value="Verduras">Verduras</option>
+          <option value="Lácteos">Lácteos</option>
+          <option value="Carnes">Carnes</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Otros">Otros</option>
+        </select>
+      </div>
       <ul className='lista_comprados'>
-        {Lista.filter(producto => producto.comprado === true).map((producto) => {
+        {Lista.filter(producto =>
+          filtroComprados === 'Todas' || producto.categoria === filtroComprados
+        ).filter(producto => producto.comprado === true).map((producto) => {
           return (
             <Item
               key={producto.id}
@@ -121,6 +141,7 @@ function App() {
             />
           )
         })}
+        <h4>Precio Total: {precioTotal}</h4>
       </ul>
     </>
   )
